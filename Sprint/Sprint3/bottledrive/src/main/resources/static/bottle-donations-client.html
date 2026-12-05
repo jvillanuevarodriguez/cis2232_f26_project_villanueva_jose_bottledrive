@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bottle Donation REST Client</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        section { margin-bottom: 2rem; }
+        label { display: block; margin-top: 0.75rem; }
+        input, button { padding: 0.45rem; margin-top: 0.25rem; }
+        table { border-collapse: collapse; margin-top: 1rem; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+        #message { margin-top: 1rem; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+<h1>Bottle Donation REST Client</h1>
+<p>This client uses the Bottle Donation REST API.</p>
+
+<section>
+    <h2>View Donations</h2>
+    <button id="getAllButton" type="button">Get All Donations</button>
+
+    <label for="searchId">Donation ID</label>
+    <input id="searchId" type="number" min="1">
+    <button id="getByIdButton" type="button">Get Donation by ID</button>
+</section>
+
+<section>
+    <h2>Add a Donation</h2>
+    <form id="donationForm">
+        <label for="depositorName">Depositor Name</label>
+        <input id="depositorName" type="text" required>
+
+        <label for="donationDate">Donation Date</label>
+        <input id="donationDate" type="date" required>
+
+        <label for="smallContainerCount">Small Container Count</label>
+        <input id="smallContainerCount" type="number" min="0" value="0" required>
+
+        <label for="largeContainerCount">Large Container Count</label>
+        <input id="largeContainerCount" type="number" min="0" value="0" required>
+
+        <label for="smallContainerRate">Small Container Rate</label>
+        <input id="smallContainerRate" type="number" min="0.01" step="0.01"
+               value="0.10" required>
+
+        <label for="largeContainerRate">Large Container Rate</label>
+        <input id="largeContainerRate" type="number" min="0.01" step="0.01"
+               value="0.25" required>
+
+        <label for="notes">Notes</label>
+        <input id="notes" type="text">
+
+        <p><button type="submit">Add Donation</button></p>
+    </form>
+</section>
+
+<section>
+    <h2>Delete a Donation</h2>
+    <label for="deleteId">Donation ID</label>
+    <input id="deleteId" type="number" min="1">
+    <button id="deleteButton" type="button">Delete Donation</button>
+</section>
+
+<p id="message" role="status"></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Donation Date</th>
+        <th>Depositor</th>
+        <th>Small Containers</th>
+        <th>Large Containers</th>
+        <th>Total Refund</th>
+    </tr>
+    </thead>
+    <tbody id="donationRows"></tbody>
+</table>
+
+<script>
+    const apiUrl = "/api/BottleDonationService/bottleDonations";
+    const message = document.getElementById("message");
+    const donationRows = document.getElementById("donationRows");
+
+    async function sendRequest(url, options = {}) {
+        const response = await fetch(url, options);
+        const responseText = await response.text();
+        let data = responseText;
+
+        try {
+            data = responseText ? JSON.parse(responseText) : null;
+        } catch {
+            // Keep the response as plain text.
+        }
+
+        if (!response.ok) {
+            const details = typeof data === "string"
+                ? data
+                : JSON.stringify(data);
+            throw new Error(`HTTP ${response.status}: ${details || response.statusText}`);
+        }
+
+        return { response, data };
+    }
+
+    function displayDonations(donations) {
+        donationRows.replaceChildren();
+
+        const list = Array.isArray(donations) ? donations : [donations];
+
+        list.forEach(donation => {
+            const row = document.createElement("tr");
+            [
+                donation.id,
+                donation.donationDate,
+                donation.depositorName,
+                donation.smallContainerCount,
+                donation.largeContainerCount,
+                donation.totalRefund
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+                row.appendChild(cell);
+            });
+            donationRows.appendChild(row);
+        });
+    }
+
+    async function getAllDonations() {
+        try {
+            const { data } = await sendRequest(apiUrl);
+            displayDonations(data);
+            message.textContent = "Donations loaded successfully.";
+        } catch (error) {
+            message.textContent = error.message;
+        }
+    }
+
+    document.getElementById("getAllButton").addEventListener("click", getAllDonations);
+
+    document.getElementById("getByIdButton").addEventListener("click", async () => {
+        const id = document.getElementById("searchId").value;
+        if (!id) {
+            message.textContent = "Enter a donation ID.";
+            return;
+        }
+
+        try {
+            const { data } = await sendRequest(`${apiUrl}/${id}`);
+            displayDonations(data);
+            message.textContent = "Donation found.";
+        } catch (error) {
+            message.textContent = error.message;
+            donationRows.replaceChildren();
+        }
+    });
+
+    document.getElementById("donationForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const donation = {
+            depositorName: document.getElementById("depositorName").value,
+            donationDate: document.getElementById("donationDate").value,
+            smallContainerCount: Number(document.getElementById("smallContainerCount").value),
+            largeContainerCount: Number(document.getElementById("largeContainerCount").value),
+            smallContainerRate: Number(document.getElementById("smallContainerRate").value),
+            largeContainerRate: Number(document.getElementById("largeContainerRate").value),
+            notes: document.getElementById("notes").value
+        };
+
+        try {
+            const { response, data } = await sendRequest(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(donation)
+            });
+
+            message.textContent = `HTTP ${response.status}: Donation created. ID: ${data.id}`;
+            event.target.reset();
+            await getAllDonations();
+        } catch (error) {
+            message.textContent = error.message;
+        }
+    });
+
+    document.getElementById("deleteButton").addEventListener("click", async () => {
+        const id = document.getElementById("deleteId").value;
+        if (!id) {
+            message.textContent = "Enter a donation ID to delete.";
+            return;
+        }
+
+        try {
+            const { response } = await sendRequest(`${apiUrl}/${id}`, {
+                method: "DELETE"
+            });
+
+            message.textContent = `HTTP ${response.status}: Donation deleted.`;
+            await getAllDonations();
+        } catch (error) {
+            message.textContent = error.message;
+        }
+    });
+
+    getAllDonations();
+</script>
+</body>
+</html>

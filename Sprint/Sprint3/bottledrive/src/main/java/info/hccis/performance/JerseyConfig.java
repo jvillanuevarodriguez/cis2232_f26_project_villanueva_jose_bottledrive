@@ -6,6 +6,7 @@
 package info.hccis.performance;
 
 import info.hccis.performance.rest.TicketOrderService;
+import info.hccis.performance.rest.BottleDonationService;
 import javax.annotation.PostConstruct;
 import javax.ws.rs.ApplicationPath;
 import org.glassfish.jersey.server.ResourceConfig;
@@ -21,6 +22,6 @@ public class JerseyConfig extends ResourceConfig {
 
     @PostConstruct
     private void init() {
-        registerClasses(TicketOrderService.class);
+        registerClasses(TicketOrderService.class, BottleDonationService.class);
     }
 }
