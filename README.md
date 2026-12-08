@@ -90,6 +90,7 @@ GitHub is used to store the project code and track work through Issues. The repo
 | Assignment 1 | Console application with file storage. | [Assignment 1](Assignment/cis2232_a1_villanueva_jose/) |
 | Assignment 2 | Business calculation with TDD and JUnit tests, including AI-generated tests. | [Assignment 2](Assignment/cis2232_f26_assignment2_bottledrive/) |
 | Assignment 3 | Console and JOptionPane threads sharing donation data. | [Assignment 3](Assignment/cis2232_f26_assignment3_bottledrive/) |
+| Assignment 4 | City search and seven-day weather forecast using the Open-Meteo API. | [Assignment 4](Assignment/cis2232_f26_assignment4_bottledrive/) |
 | Sprint 1 | Initial version of the Bottle Drive web application. | [Sprint 1](Sprint/Sprint1/bottledrive/) |
 | Sprint 2 | Donation reports, daily chart, and text file output. | [Sprint 2](Sprint/Sprint2/bottledrive/) |
 | Sprint 3 | Donation list, add, edit, and delete forms with Spring Data JPA and validation. | [Sprint 3](Sprint/Sprint3/bottledrive) |
