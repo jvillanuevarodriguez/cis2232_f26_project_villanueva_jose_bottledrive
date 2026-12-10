@@ -34,7 +34,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           cache: maven
-          cache-dependency-path: Sprint/Sprint1/bottledrive/pom.xml
+          cache-dependency-path: |
+            Sprint/Sprint1/bottledrive/pom.xml
+            Sprint/Sprint5/bottledrive/pom.xml
 
       - name: Build BottleDrive with Maven
         run: mvn -B package --file Sprint/Sprint1/bottledrive/pom.xml
+
+      - name: Test Sprint 5
+        run: mvn -B test --file Sprint/Sprint5/bottledrive/pom.xml

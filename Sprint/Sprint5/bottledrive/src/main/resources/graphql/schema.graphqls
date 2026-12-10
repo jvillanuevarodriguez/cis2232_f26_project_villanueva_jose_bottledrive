@@ -1,0 +1,31 @@
+type Query {
+    bottleDonations: [BottleDonation!]!
+    bottleDonation(id: Int!): BottleDonation
+}
+
+type Mutation {
+    addBottleDonation(
+        depositorName: String!
+        donationDate: String!
+        smallContainerCount: Int!
+        largeContainerCount: Int!
+        smallContainerRate: Float!
+        largeContainerRate: Float!
+        notes: String
+    ): BottleDonation!
+}
+
+type BottleDonation {
+    id: Int!
+    createdDateTime: String
+    depositorName: String!
+    donationDate: String!
+    smallContainerCount: Int!
+    largeContainerCount: Int!
+    smallContainerRate: Float!
+    largeContainerRate: Float!
+    smallRefund: Float
+    largeRefund: Float
+    totalRefund: Float
+    notes: String
+}

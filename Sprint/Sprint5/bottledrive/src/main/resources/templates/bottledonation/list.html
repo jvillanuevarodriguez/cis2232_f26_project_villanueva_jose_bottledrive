@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: headerFragment"></head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+
+<main class="section container donation-screen">
+    <h1 class="title">Bottle Donations</h1>
+
+    <div class="box donation-toolbar">
+        <form th:action="@{/bottledonation}" method="get" role="search">
+            <label class="label" for="depositorName">Search by depositor name</label>
+            <div class="donation-search-controls">
+                <input class="input" type="search" id="depositorName" name="depositorName"
+                       th:value="${depositorName}" placeholder="Enter part of a name">
+                <button class="button donation-primary" type="submit">Search</button>
+                <a class="button is-light" th:href="@{/bottledonation}">Clear</a>
+            </div>
+        </form>
+        <a class="button donation-primary" th:href="@{/bottledonation/add}">Add a donation</a>
+    </div>
+
+    <div class="notification is-light" th:if="${#lists.isEmpty(bottleDonations)}"
+         th:text="${depositorName.isEmpty()} ? 'No donations have been recorded.' : 'No donations match that name.'"
+         role="status">
+        No donations found.
+    </div>
+
+    <div class="table-container" th:unless="${#lists.isEmpty(bottleDonations)}">
+        <table class="table is-striped is-fullwidth donation-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Donation date</th>
+                <th>Depositor</th>
+                <th>Small containers</th>
+                <th>Large containers</th>
+                <th>Small refund</th>
+                <th>Large refund</th>
+                <th>Total refund</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="donation : ${bottleDonations}">
+                <td th:text="${donation.id}"></td>
+                <td th:text="${donation.donationDate}"></td>
+                <td th:text="${donation.depositorName}"></td>
+                <td th:text="${donation.smallContainerCount}"></td>
+                <td th:text="${donation.largeContainerCount}"></td>
+                <td th:text="${donation.smallRefund == null ? '—' : '$' + #numbers.formatDecimal(donation.smallRefund, 1, 2)}"></td>
+                <td th:text="${donation.largeRefund == null ? '—' : '$' + #numbers.formatDecimal(donation.largeRefund, 1, 2)}"></td>
+                <td th:text="${donation.totalRefund == null ? '—' : '$' + #numbers.formatDecimal(donation.totalRefund, 1, 2)}"></td>
+                <td>
+                    <div class="donation-row-actions">
+                        <a class="button is-small is-light"
+                           th:href="@{/bottledonation/edit/{id}(id=${donation.id})}">Edit</a>
+                        <form th:action="@{/bottledonation/delete/{id}(id=${donation.id})}" method="post"
+                              onsubmit="return confirm('Delete this donation?');">
+                            <button class="button is-small is-danger is-light" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

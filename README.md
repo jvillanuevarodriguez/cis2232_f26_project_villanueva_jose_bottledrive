@@ -94,6 +94,7 @@ GitHub is used to store the project code and track work through Issues. The repo
 | Sprint 1 | Initial version of the Bottle Drive web application. | [Sprint 1](Sprint/Sprint1/bottledrive/) |
 | Sprint 2 | Donation reports, daily chart, and text file output. | [Sprint 2](Sprint/Sprint2/bottledrive/) |
 | Sprint 3 | Donation list, add, edit, and delete forms with Spring Data JPA and validation. | [Sprint 3](Sprint/Sprint3/bottledrive) |
+| Sprint 5 | Final donation workflow, search, business validation, and unit tests. | [Sprint 5](Sprint/Sprint5/bottledrive/) |
 | Project requirements | Topic document provided by the BA. | [Requirements](Project/Project_Topic_Document_Pitre_Kay.docx) |
 
 ## Sprint 1 — Initial web application
@@ -108,7 +109,7 @@ The deliverables included:
 
 The Sprint 1 web application is stored in Sprint/Sprint1/bottledrive.
 The BA's topic document is stored in Project.
-Starting with Sprint 4, development will continue in the same application at `Sprint/Sprint3/bottledrive`. GitHub commits will track changes between sprints.
+Sprint 4 continued in `Sprint/Sprint3/bottledrive`. Sprint 5 is stored separately at `Sprint/Sprint5/bottledrive`.
 
 ## Sprint 2 — Reports
 
@@ -174,3 +175,23 @@ Refund amounts are rounded to two decimal places and saved with the donation.
 
 Tested the setup script in an empty database using phpMyAdmin. It loaded five donations dated November 20–24, 2026, with a combined refund of $183.50.
 
+## Sprint 5 — Project Finalization
+
+Open [Sprint/Sprint5/bottledrive](Sprint/Sprint5/bottledrive/) as a Maven project and
+use Java 17. Start MySQL with the existing Bottle Drive database, or use the
+[setup script](Sprint/Sprint5/bottledrive/src/main/resources/db/mysql/createDatabase.sql)
+for a fresh database. Stop any older copy of the application before starting this
+one on port 8080.
+
+- Open **Bottle Donations → View donations**. Search by part of a depositor's name,
+  regardless of case, and use **Clear** to restore the full list.
+- Add a donation dated today or earlier. A future date is rejected in the form,
+  REST API, and GraphQL mutation. The app rounds each refund to two decimals
+  before adding them.
+- Run `mvn test` from `Sprint/Sprint5/bottledrive`: two REST service unit tests and
+  two refund calculation unit tests.
+- For the protected donation endpoint, set `BOTTLEDRIVE_GOOGLE_CLIENT_ID` and
+  `BOTTLEDRIVE_GOOGLE_ALLOWED_EMAIL` in your local run configuration. No client
+  secret is needed by the app to validate ID tokens.
+
+See [Work Item 8](https://github.com/jvillanuevarodriguez/cis2232_f26_project_villanueva_jose_bottledrive/issues/9) for the review and handoff checklist.
