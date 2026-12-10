@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: headerFragment"></head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+
+<main class="section container donation-screen">
+    <h1 class="title"
+        th:text="${bottleDonation.id == 0} ? 'Add a donation' : 'Edit a donation'">
+        Bottle Donation
+    </h1>
+
+    <form class="box donation-form"
+          th:action="@{/bottledonation/submit}"
+          th:object="${bottleDonation}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="donation-field">
+            <label class="label" for="depositorName">Depositor name:</label>
+            <input class="input" id="depositorName" type="text" th:field="*{depositorName}">
+            <span class="help is-danger" role="alert" th:if="${#fields.hasErrors('depositorName')}"
+                  th:errors="*{depositorName}"></span>
+        </div>
+
+        <div class="donation-field">
+            <label class="label" for="donationDate">Donation date:</label>
+            <input class="input" id="donationDate" type="date" th:field="*{donationDate}">
+            <span class="help is-danger" role="alert" th:if="${#fields.hasErrors('donationDate')}"
+                  th:errors="*{donationDate}"></span>
+        </div>
+
+        <div class="donation-field">
+            <label class="label" for="smallContainerCount">Small containers:</label>
+            <input class="input" id="smallContainerCount" type="number" min="0"
+                   th:field="*{smallContainerCount}">
+            <span class="help is-danger" role="alert" th:if="${#fields.hasErrors('smallContainerCount')}"
+                  th:errors="*{smallContainerCount}"></span>
+        </div>
+
+        <div class="donation-field">
+            <label class="label" for="largeContainerCount">Large containers:</label>
+            <input class="input" id="largeContainerCount" type="number" min="0"
+                   th:field="*{largeContainerCount}">
+            <span class="help is-danger" role="alert" th:if="${#fields.hasErrors('largeContainerCount')}"
+                  th:errors="*{largeContainerCount}"></span>
+        </div>
+
+        <div class="notification is-danger is-light" role="alert" th:if="${#fields.hasErrors('atLeastOneContainer')}"
+           th:errors="*{atLeastOneContainer}"></div>
+
+        <div class="donation-field">
+            <label class="label" for="smallContainerRate">Small container rate:</label>
+            <input class="input" id="smallContainerRate" type="number" min="0.01" step="0.01"
+                   th:field="*{smallContainerRate}">
+            <span class="help is-danger" role="alert" th:if="${#fields.hasErrors('smallContainerRate')}"
+                  th:errors="*{smallContainerRate}"></span>
+        </div>
+
+        <div class="donation-field">
+            <label class="label" for="largeContainerRate">Large container rate:</label>
+            <input class="input" id="largeContainerRate" type="number" min="0.01" step="0.01"
+                   th:field="*{largeContainerRate}">
+            <span class="help is-danger" role="alert" th:if="${#fields.hasErrors('largeContainerRate')}"
+                  th:errors="*{largeContainerRate}"></span>
+        </div>
+
+        <div class="donation-field">
+            <label class="label" for="notes">Notes:</label>
+            <textarea class="textarea" rows="3" id="notes" th:field="*{notes}"></textarea>
+        </div>
+
+        <div class="buttons">
+            <button class="button donation-primary" type="submit">Save donation</button>
+            <a class="button is-light" th:href="@{/bottledonation}">Cancel</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>
