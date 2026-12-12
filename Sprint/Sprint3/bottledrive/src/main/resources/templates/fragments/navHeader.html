@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+    <body>
+    <nav th:fragment="navbar" class="navbar nav" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a th:href="@{/}" class="vert-align">
+                <img th:src="@{/images/ic_launcher.png}" class="logo" alt="Bottle Drive Log">
+            </a>
+
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" id="burg"
+               onclick="document.querySelector('.navbar-menu').classList.toggle('is-active');"
+               data-target="navbarBasicExample">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div id="navbarBasicExample" class="navbar-menu">
+            <div class="navbar-end">
+
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a th:href="@{/bottledonation}" class="navbar-link">Bottle Donations</a>
+                    <div class="navbar-dropdown">
+                        <a th:href="@{/bottledonation}" class="navbar-item">View donations</a>
+                    </div>
+                </div>
+
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a th:href="@{/report}" class="navbar-link">Reports</a>
+                    <div class="navbar-dropdown">
+                        <a th:href="@{/report/donation/date}" class="navbar-item">Donations by date</a>
+                        <a th:href="@{/report/donation/depositor}" class="navbar-item">Donations by depositor</a>
+                    </div>
+                </div>
+
+                <a th:href="@{/weather}" class="navbar-item">Weather Forecast</a>
+                <a th:href="@{/about}" class="navbar-item">About</a>
+            </div>
+        </div>
+    </nav>
+    </body>
+</html>
