@@ -15,7 +15,7 @@ jobs:
         image: mysql:8.0
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-          MYSQL_DATABASE: cis2232_performance_hall
+          MYSQL_DATABASE: cis2232_bottledrive
         ports:
           - 3306:3306
         options: >-
@@ -34,7 +34,7 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           cache: maven
-          cache-dependency-path: Sprint/Sprint1/bottledrive/pom.xml
+          cache-dependency-path: Sprint/Sprint5/bottledrive/pom.xml
 
       - name: Build BottleDrive with Maven
-        run: mvn -B package --file Sprint/Sprint1/bottledrive/pom.xml
+        run: mvn -B package --file Sprint/Sprint5/bottledrive/pom.xml
