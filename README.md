@@ -64,7 +64,7 @@ Both reports appear on screen and are saved as text files in `C:\cis2232\`.
 | Sprint | What changed |
 | --- | --- |
 | [Sprint 1](Sprint/Sprint1/bottledrive/) | Set up the web application, MySQL database and project colour. |
-| [Sprint 2](Sprint/Sprint2/bottledrive/) | Added JDBC reports, a daily refund chart and text file exports. |
-| [Sprint 3](Sprint/Sprint3/bottledrive/) | Added forms to manage donations with Spring Data JPA and input validation. |
-| [Sprint 4](Sprint/Sprint4/bottledrive/) | Added the REST API, GraphQL, Swagger UI, Google OAuth and REST service tests. |
-| [Sprint 5](Sprint/Sprint5/bottledrive/) | Added a search by depositor name, prevented future donation dates and tested refund calculations. |
+| [Sprint 2](Sprint/Sprint2/bottledrive/) | JDBC reports, a daily refund chart and text file exports. |
+| [Sprint 3](Sprint/Sprint3/bottledrive/) | Forms to manage donations with Spring Data JPA and input validation. |
+| [Sprint 4](Sprint/Sprint4/bottledrive/) | REST API, GraphQL, Swagger UI, Google OAuth and REST service tests. |
+| [Sprint 5](Sprint/Sprint5/bottledrive/) | Search by depositor name, prevented future donation dates and tested refund calculations. |
