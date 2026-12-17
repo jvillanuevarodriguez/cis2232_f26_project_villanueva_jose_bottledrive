@@ -123,13 +123,17 @@ public class BottleDonationController {
 
     /**
      * Deletes a donation by ID.
+     * If no donation has that ID, nothing is deleted.
      *
      * @param id the ID of the donation to delete
      * @return a redirect to the donation list
      */
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable int id) {
-        repository.deleteById(id);
+        // Ignore ids that no longer exist so a stale link cannot cause an error page.
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+        }
         return "redirect:/bottledonation";
     }
 }

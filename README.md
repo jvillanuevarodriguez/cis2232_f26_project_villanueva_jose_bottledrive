@@ -21,6 +21,28 @@ CIS-2232 Advanced Object-Oriented Programming
 
 Bottle Drive Log is a web application for recording donations received during a fundraising bottle drive. It keeps a history of each donation and calculates the refund amount based on the number and type of containers received and the deposit rate for each type.
 
+## How to run
+
+The current version of the application is in `Sprint/Sprint5/bottledrive`.
+
+**Requirements:** JDK 17, Maven (or the Maven bundled with IntelliJ) and MySQL listening on port 3306, for example through XAMPP.
+
+1. Start MySQL.
+2. For a fresh installation, run [createDatabase.sql](Sprint/Sprint5/bottledrive/src/main/resources/db/mysql/createDatabase.sql) once. It creates the `cis2232_bottledrive` database, the `bottle_donation` table, and five sample donations. Running it again fails because the table already exists.
+3. Make sure `spring.datasource.username` and `spring.datasource.password` in [application.properties](Sprint/Sprint5/bottledrive/src/main/resources/application.properties) match your MySQL account.
+4. Open `Sprint/Sprint5/bottledrive` in IntelliJ and run `TheApplication`.
+5. Open http://localhost:8080/ in a browser and select **Bottle Donations → View donations**.
+
+Both reports are also saved as text files in `C:\cis2232\`. The application creates the folder if it does not exist, so it needs permission to write there.
+
+Other entry points:
+
+- REST API documentation (Swagger UI): http://localhost:8080/swagger-ui.html
+- REST client page: http://localhost:8080/bottle-donations-client.html
+- GraphQL endpoint: http://localhost:8080/graphql
+- Secured endpoint `/apisecure/v1/user-profile`: it needs the settings `bottledrive.google.client-id` and `bottledrive.google.allowed-email`. They can be supplied as the environment variables `BOTTLEDRIVE_GOOGLE_CLIENT_ID` and `BOTTLEDRIVE_GOOGLE_ALLOWED_EMAIL`. While they are empty, the endpoint rejects every request.
+- Automated tests: run `mvn test` in `Sprint/Sprint5/bottledrive`.
+
 ## What one record represents
 
 One record represents one donation received on one date. It includes the depositor’s name, the donation date, the number of small and large containers, and the deposit rate for each container type. The application calculates and stores the refund for each type and the total refund for that donation.
