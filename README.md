@@ -59,6 +59,27 @@ The app rounds each refund to two decimal places. For example, 15 small containe
 
 Both reports appear on screen and are saved as text files in `C:\cis2232\`.
 
+## How to Run
+
+The current version is in `Sprint/Sprint5/bottledrive`. You need JDK 17, Maven (or the Maven bundled with IntelliJ) and MySQL on port 3306, for example through XAMPP.
+
+1. Start MySQL.
+2. For a fresh installation, run [createDatabase.sql](Sprint/Sprint5/bottledrive/src/main/resources/db/mysql/createDatabase.sql) once. It creates the `cis2232_bottledrive` database, the `bottle_donation` table and five sample donations. Running it again fails because the table already exists.
+3. Make sure `spring.datasource.username` and `spring.datasource.password` in [application.properties](Sprint/Sprint5/bottledrive/src/main/resources/application.properties) match your MySQL account.
+4. Open `Sprint/Sprint5/bottledrive` in IntelliJ and run `TheApplication`.
+5. Open http://localhost:8080/ and select **Bottle Donations → View donations**.
+
+The reports create `C:\cis2232\` if it does not exist, so the application needs permission to write there.
+
+Other pages:
+
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- REST client: http://localhost:8080/bottle-donations-client.html
+- GraphQL: http://localhost:8080/graphql
+- Secured endpoint `/apisecure/v1/user-profile`: set the environment variables `BOTTLEDRIVE_GOOGLE_CLIENT_ID` and `BOTTLEDRIVE_GOOGLE_ALLOWED_EMAIL`. While they are empty, the endpoint rejects every request.
+- Tests: run `mvn test` in `Sprint/Sprint5/bottledrive`.
+
+
 ## Project Sprints
 
 | Sprint | What changed |
